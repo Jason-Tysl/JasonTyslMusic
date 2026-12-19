@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Song List | Jason Tysl Music</title>
+  <meta name="description" content="Repertoire of acoustic guitar and vocal covers spanning folk, Americana, yacht rock, and classic rock.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700&family=Urbanist:ital,wght@0,700;0,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    :root {
+      --accent: #C86235;
+      --accent-hover: #A8522D;
+      --accent-border: #C862356B;
+      --accent-border-hover: #C86235C7;
+      --accent-glow: #C8623547;
+      --title: #F3BB54;
+
+      --page-bg: #1B1715;
+      --text-main: rgba(255, 255, 255, 0.68);
+      --text-heading: #FFFFFF;
+      --text-muted: #B8A89C;
+
+      --card-bg: rgba(31, 22, 17, 0.55);
+      --card-border: rgba(184, 161, 148, 0.18);
+      --card-divider: rgba(243, 187, 84, 0.25);
+
+      --btn-bg: rgba(31, 22, 17, 0.55);
+      --btn-bg-hover: rgba(52, 36, 27, 0.95);
+      --btn-border: var(--accent-border);
+      --btn-border-hover: var(--accent-border-hover);
+      --btn-text: var(--accent);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--page-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg__image {
+      position: absolute;
+      top: -5%;
+      left: -5%;
+      width: 110%;
+      height: 110%;
+      filter: blur(2px);
+      -webkit-filter: blur(2px);
+      background-image: url('background.jpg');
+      background-size: cover;
+      background-position: center 25%;
+    }
+
+    .bg__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(360deg, rgba(23, 18, 15, 0.94) 15%, rgba(23, 18, 15, 0.55) 100%);
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1.25rem 3.5rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--title);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .category {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      color: var(--title);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: 'Urbanist', sans-serif;
+      font-size: clamp(2.5rem, 9vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-heading);
+      margin-bottom: 1.25rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.8rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-heading);
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .song-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 1rem 1.35rem;
+    }
+
+    .song-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--title);
+      margin-bottom: 0.75rem;
+    }
+
+    #song-list {
+      list-style: none;
+    }
+
+    #song-list li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--card-divider);
+      display: flex;
+      flex-direction: column;
+    }
+
+    #song-list li:last-child {
+      border-bottom: none;
+    }
+
+    .song-title {
+      color: #F1ECE6;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .song-artist {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .no-results {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.9rem;
+      padding: 0.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg__image"></div>
+    <div class="bg__overlay"></div>
+  </div>
+
+  <main class="page">
+    <div class="container">
+      <a class="back-link" href="index.html">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        Back to Home
+      </a>
+
+      <span class="category">Repertoire</span>
+      <h1>Song List</h1>
+
+      <input type="search" id="song-search" class="search-input" placeholder="Search by song or artist..." aria-label="Search songs">
+
+      <section class="song-card">
+        <div class="song-count" id="song-count">Loading songs...</div>
+        <ul id="song-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var fullSongList = [];
+      var listEl = document.getElementById('song-list');
+      var countEl = document.getElementById('song-count');
+      var searchEl = document.getElementById('song-search');
+
+      function render(filter) {
+        var q = (filter || '').toLowerCase().trim();
+        var filtered = fullSongList.filter(function (s) {
+          return !q || s[0].toLowerCase().indexOf(q) !== -1 || s[1].toLowerCase().indexOf(q) !== -1;
+        });
+
+        countEl.textContent = filtered.length + (filtered.length === 1 ? ' Song' : ' Songs');
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<li class="no-results">No matching songs found.</li>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(function (s) {
+          return '<li><span class="song-title">' + s[0] + '</span><span class="song-artist">' + s[1] + '</span></li>';
+        }).join('');
+      }
+
+      fetch('songs.json')
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.json();
+        })
+        .then(function (data) {
+          // Alphabetize by song title (index 0)
+          fullSongList = data.sort(function (a, b) {
+            return a[0].localeCompare(b[0]);
+          });
+          render('');
+        })
+        .catch(function (error) {
+          console.error('Error loading songs:', error);
+          countEl.textContent = 'Songs';
+          listEl.innerHTML = '<li class="no-results">Unable to load songs.</li>';
+        });
+
+      searchEl.addEventListener('input', function () {
+        render(searchEl.value);
+      });
+    })();
+  </script>
+</body>
+</html>
