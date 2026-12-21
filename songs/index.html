@@ -260,7 +260,7 @@
         }).join('');
       }
 
-      fetch('/songs.json')
+      fetch('/songs/songs.json')
         .then(function (response) {
           if (!response.ok) {
             throw new Error('Network response was not ok');
